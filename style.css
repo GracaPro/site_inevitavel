@@ -1,0 +1,919 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: arial, sans-serif;
+    background: #f4f4f4;
+}
+.header{
+    width: 100%;
+    height: 100px;
+    background: #071A33;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    position: relative;
+    z-index: 100;
+}
+
+/* LOGOTIPO INEVITÁVEL GROUP */
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo img {
+    width: 150px;
+    height: 85px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Ajuste para telemóveis */
+
+@media (max-width: 768px) {
+    .logo img {
+        width: 115px;
+        height: 65px;
+    }
+}
+
+/*fim logotipo*/
+/*...........................*/
+
+/* BOTÃO HAMBURGUER */
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 27px;
+    height: 3px;
+    background-color: #D4AF37;
+    border-radius: 3px;
+}
+
+/* MENU EM TELEMÓVEIS */
+
+@media (max-width: 768px) {
+
+    .header {
+        position: relative;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .navbar {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #071A33;
+        flex-direction: column;
+        align-items: center;
+        padding: 25px 0;
+        gap: 20px;
+        z-index: 1000;
+    }
+
+    .navbar.is-open {
+        display: flex;
+    }
+
+}
+
+/*...........................*/
+
+.navbar{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+.navbar a{
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+.navbar a:hover {
+    color: #00AEEF;
+}
+
+.navbar .btn-contacto{
+    background-color: #D4AF37;
+    color: #071A33;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/*BOTÃO HAMBÚRGUER*/
+.menu-toggle{
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+}
+.menu-toggle span{
+    width: 28px;
+    height: 3px;
+    background: white;
+    border-radius: 3px;
+}
+
+/*ACESSIBILIDADE*/
+a:focus-visible,
+button:focus-visible{
+    outline: 3px solid #00AEEF;
+    outline-offset: 4px;
+}
+
+/*CONTEÚDO PRINCIPAL*/
+main{
+    text-align: center;
+    padding: 100px 20px;
+}
+main h1{
+    color: #071A33;
+    margin-bottom: 20px;
+}
+/*RESPONSIVIDADE*/
+@media (max-width: 768px){
+    .header{
+        padding: 0 5%;
+        min-height: 75px;
+    }
+    /*MOSTRAR BOTÃO HAMBURGUER*/
+    .menu-toggle{
+        display: flex;
+    }
+    /*ESCONDER MENU INICIALMENTE*/
+    .navbar{
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #071A33;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 15px 5% 25px;
+    }
+    /*MOSTRAR MENU QUANDO ABERTO*/
+    .navbar .is-open{
+        display: flex;
+    }
+
+    .navbar a{
+        padding: 15px 0;
+        border-bottom: 1px solid #243952;
+    }
+
+    .navbar .btn-contacto{
+        text-align: center;
+        margin-top: 15px;
+        border: none;
+    }
+
+    main{
+        padding: 70px 20px;
+    }
+
+}
+
+
+/* ==========================
+   HERO SECTION
+========================== */
+
+.hero {
+    min-height: calc(100vh - 85px);
+
+    display: flex;
+    align-items: center;
+
+    padding: 80px 8%;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7, 26, 51, 0.96),
+            rgba(7, 26, 51, 0.65)
+        ),
+        url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=85");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* CONTEÚDO */
+
+.hero-content {
+    max-width: 750px;
+}
+
+/* SUBTÍTULO */
+
+.hero-subtitle {
+    color: #D4AF37;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    display: block;
+    margin-bottom: 25px;
+}
+
+/* TÍTULO */
+
+.hero-content h1 {
+    color: white;
+
+    font-size: clamp(38px, 5vw, 65px);
+
+    line-height: 1.15;
+
+    margin-bottom: 25px;
+}
+
+/* DESCRIÇÃO */
+
+.hero-content p {
+    color: #E0E5EC;
+
+    font-size: 18px;
+    line-height: 1.7;
+
+    max-width: 600px;
+
+    margin-bottom: 35px;
+}
+
+/* BOTÕES */
+
+.hero-buttons {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+/* BOTÃO PRINCIPAL */
+
+.btn-primary {
+    background: #D4AF37;
+    color: #071A33;
+
+    padding: 16px 25px;
+
+    border-radius: 5px;
+
+    text-decoration: none;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #FFFFFF;
+    transform: translateY(-3px);
+}
+
+/* BOTÃO SECUNDÁRIO */
+
+.btn-secondary {
+    border: 2px solid white;
+    color: white;
+
+    padding: 14px 25px;
+
+    border-radius: 5px;
+
+    text-decoration: none;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.btn-secondary:hover {
+    background: white;
+    color: #071A33;
+}
+
+/* ==========================
+   RESPONSIVIDADE
+========================== */
+
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: calc(100vh - 75px);
+
+        padding: 65px 6%;
+
+        background-position: center;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons a {
+        text-align: center;
+    }
+
+}
+
+.sobre {
+    padding: 90px 8%;
+    background-color: #ffffff;
+}
+
+.sobre-container {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.sobre-imagem {
+    flex: 1;
+}
+
+.sobre-imagem img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.sobre-conteudo {
+    flex: 1;
+}
+
+.sobre-subtitulo {
+    color: #D4AF37;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.sobre-conteudo h2 {
+    color: #071A33;
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.sobre-conteudo p {
+    color: #555555;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.btn-sobre {
+    display: inline-block;
+    background-color: #071A33;
+    color: white;
+    text-decoration: none;
+    padding: 14px 25px;
+    margin-top: 15px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.btn-sobre:hover {
+    background-color: #D4AF37;
+    color: #071A33;
+}
+
+
+
+/* SECÇÃO SERVIÇOS */
+
+.servicos {
+    padding: 90px 8%;
+    background-color: #f5f7fa;
+}
+
+.servicos-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px;
+}
+
+.servicos-subtitulo {
+    color: #D4AF37;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.servicos-header h2 {
+    color: #071A33;
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.servicos-header p {
+    color: #666;
+    line-height: 1.7;
+}
+
+.servicos-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.servico-card {
+    background-color: white;
+    padding: 30px 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    transition: 0.3s;
+}
+
+.servico-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.servico-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #071A33;
+    color: #D4AF37;
+    font-weight: bold;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.servico-card h3 {
+    color: #071A33;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.servico-card p {
+    color: #666;
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.servico-card a {
+    color: #071A33;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.servico-card a:hover {
+    color: #D4AF37;
+}
+
+/* FIM SESSÃO SERVIÇOS */
+
+/* FORMULARIO */
+
+/* SECÇÃO CONTACTOS */
+
+.contactos {
+    padding: 90px 8%;
+    background-color: #ffffff;
+}
+
+.contactos-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px;
+}
+
+.contactos-header span {
+    color: #D4AF37;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.contactos-header h2 {
+    color: #071A33;
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.contactos-header p {
+    color: #666;
+    line-height: 1.7;
+}
+
+.contactos-container {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 50px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.contactos-info {
+    background-color: #071A33;
+    color: white;
+    padding: 35px;
+    border-radius: 10px;
+}
+
+.contactos-info h3 {
+    color: #D4AF37;
+    margin-bottom: 30px;
+}
+
+.contactos-info p {
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.contactos-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-grupo label {
+    color: #071A33;
+    font-weight: bold;
+}
+
+.form-grupo input,
+.form-grupo textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.form-grupo input:focus,
+.form-grupo textarea:focus {
+    outline: none;
+    border-color: #D4AF37;
+}
+
+.btn-enviar {
+    padding: 15px;
+    background-color: #071A33;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-enviar:hover {
+    background-color: #D4AF37;
+    color: #071A33;
+}
+
+/* MENSAGEM DO FORMULÁRIO */
+
+.mensagem-sucesso {
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .contactos-container {
+        grid-template-columns: 1fr;
+    }
+
+    .contactos-header h2 {
+        font-size: 28px;
+    }
+
+}
+/* FIM FORMULARIO */
+
+/* INICIO RODAPE */
+
+/* RODAPÉ - FOOTER */
+
+.footer {
+    background-color: #071A33;
+    color: #ffffff;
+    padding: 65px 8% 20px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-logo {
+    color: #ffffff;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.footer-logo span {
+    color: #D4AF37;
+}
+
+.footer-logo img {
+    width: 180px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.footer-col h3 {
+    color: #D4AF37;
+    margin-bottom: 20px;
+}
+
+.footer-col p {
+    color: #cccccc;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    color: #cccccc;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #D4AF37;
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #34445a;
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+}
+
+.footer-bottom p {
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer {
+        padding: 45px 8% 20px;
+    }
+
+}
+
+/* FIM RODAPE */
+
+
+/* ........................................... */
+/* TABLETS */
+
+@media (max-width: 992px) {
+    .servicos-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* TELEMÓVEIS */
+
+@media (max-width: 576px) {
+    .servicos-container {
+        grid-template-columns: 1fr;
+    }
+
+    .servicos-header h2 {
+        font-size: 28px;
+    }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .sobre-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .sobre-imagem img {
+        height: 280px;
+    }
+
+    .sobre-conteudo h2 {
+        font-size: 28px;
+    }
+
+}
+
+/* ANIMAÇÃO DE ENTRADA */
+
+.revelar {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.revelar.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* SECÇÃO PORTFÓLIO */
+
+.portfolio {
+    padding: 90px 8%;
+    background-color: #f5f7fa;
+}
+
+.portfolio-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px;
+}
+
+.portfolio-subtitulo {
+    color: #D4AF37;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.portfolio-header h2 {
+    color: #071A33;
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.portfolio-header p {
+    color: #666;
+    line-height: 1.7;
+}
+
+.portfolio-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.portfolio-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    transition: 0.4s;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.13);
+}
+
+.portfolio-imagem {
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+}
+
+.portfolio-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+/*------------------------------*/
+.portfolio-card {
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.portfolio-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+/*------------------------------*/
+.portfolio-card:hover .portfolio-imagem img {
+    transform: scale(1.08);
+}
+
+.portfolio-info {
+    padding: 25px;
+}
+
+.portfolio-info span {
+    color: #D4AF37;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.portfolio-info h3 {
+    color: #071A33;
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+.portfolio-info p {
+    color: #666;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* TABLETS */
+
+@media (max-width: 992px) {
+
+    .portfolio-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* TELEMÓVEIS */
+
+@media (max-width: 576px) {
+
+    .portfolio-container {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-header h2 {
+        font-size: 28px;
+    }
+
+}
+
